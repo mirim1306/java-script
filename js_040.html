@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+        import { doc, setDoc, getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+            apiKey: "AIzaSyBhNCBQiMyqTEXdFKnITPYLk1XcXdPu2Vg",
+            authDomain: "np2403-4c21c.firebaseapp.com",
+            projectId: "np2403-4c21c",
+            storageBucket: "np2403-4c21c.firebasestorage.app",
+            messagingSenderId: "72677772002",
+            appId: "1:72677772002:web:15a588dbd99732f9e42cbb",
+            measurementId: "G-ZHG8SD5D6F"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        //   const analytics = getAnalytics(app);
+
+        // Initialize Cloud Firestore and get a reference to the service
+        const db = getFirestore(app);
+
+        await setDoc(doc(db, "cities", "LA3"), {
+            name: "Los Angeles"
+        });
+
+        await setDoc(doc(db, "cities", "서울"), {
+            name: "대한민국"
+        });
+
+        const citiesArray = [];
+        const citiesDocs = await getDocs(collection(db, "cities"));
+        citiesDocs.forEach((doc) => {
+            citiesArray.push({ id: doc.id, ...doc.data() });
+        });
+        console.log("citiesArray", citiesArray);
+        console.log("citiesDocs", citiesDocs);
+
+    </script>
+</body>
+
+</html>

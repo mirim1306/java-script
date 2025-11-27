@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON</title>
+</head>
+<body>
+    <script>
+        // localStorage.setItem('username', "김태환");
+        const user=localStorage.getItem('username');
+        console.log(user);
+        localStorage.removeItem('username');
+        localStorage.clear();
+        const userInfo = { name: '김태환', age: 100 };
+        // localStorage.setItem('user', JSON.stringify(userInfo));
+        const savedUser = JSON.parse(localStorage.getItem('user'));
+        console.log(savedUser.name);
+    </script>
+</body>
+</html>

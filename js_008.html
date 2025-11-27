@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동적 테이블 생성</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        td {
+            border: 1px solid black;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="cellCount" placeholder="셀 개수 입력">
+    <button onclick="generateTable()">테이블 생성</button>
+    <div id="tableContainer"></div>
+    <script>
+        function generateTable() {
+            var cellCount = document.getElementById('cellCount').value;
+            cellCount = parseInt(cellCount);
+
+            var squareRoot = Math.sqrt(cellCount);
+            var rows = Math.floor(squareRoot);
+            var cols = Math.ceil(squareRoot);
+
+            var table = "<table>";
+            var count = 0;
+            for (var i = 0; i < rows; i++) {
+                table += "<tr>";
+                for (var j = 0; j < cols; j++) {
+                    table += "<td>";
+                    if (count < cellCount) {
+                        count++;
+                        table += count;
+                    }
+                    table += "</td>";
+                }
+                table += "</tr>";
+            }
+            table += "</table>";
+            tableContainer.innerHTML = table;
+        }
+    </script>
+
+</body>
+</html>

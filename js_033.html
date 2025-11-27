@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검색 버튼 클릭 시 이동</title>
+</head>
+<body>
+    <input type="text" id="keyword" placeholder="검색어 입력" />
+    <button onclick="search()">검색</button>
+
+    <script>
+    function search() {
+        const kw = document.getElementById("keyword").value;
+        location.href = `https://www.google.com/search?q=${encodeURIComponent(kw)}`;
+    }
+    </script>
+</body>
+</html>

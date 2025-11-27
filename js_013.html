@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>짧은 단어 찾기</title>  
+</head>
+<body>
+    <input type="text" id="wordAdd">
+    <button onclick="addWord()">추가</button>
+    </div>utton onclick="shortestWord()">최단 단어</button>
+    <p id="shortResult"></p>
+    <script>
+        let words = [];
+        const input=document.getElementById("wordAdd");
+        input.addEventListener("keydown", function(event){
+            if(event.key==="Enter"){
+                addWord();
+            }
+        });
+        function addWord(){
+            let input=document.getElementById("wordAdd");
+            let value=input.value.trim();
+            if (value!=="") {
+                words.push(value);
+                input.value="";
+            }
+        }
+        function shortestWord() {
+            if (words.length===0) {
+                return;
+            }
+            let shortest=words.reduce((a, b)=>a.length<=b.length?a:b);
+            document.getElementById("shortResult").textContent="가장 짧은 단어: "+shortest;
+        }
+    </script>
+</body>
+</html>

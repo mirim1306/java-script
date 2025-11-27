@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>타이머 만들기</title>
+</head>
+<body>
+    <p id="number"></p>
+    <button onclick="start()">시작</button>
+    <button onclick="stop()">중지</button>
+    <script>
+        let n=1;
+        let timeld;
+        function start(){
+            timeld=setInterval(()=>{
+                document.getElementById("number").innerText=n+"초";
+                n++;
+            }, 1000)
+        }
+        function stop(){
+            clearInterval(timeld)
+        }
+    </script>
+</body>
+</html>

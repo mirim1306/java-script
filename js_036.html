@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고양이 사진 API</title>
+</head>
+<body>
+    <button onclick="getCatImages()">고양이 사진 보기</button>
+    <div id="cat-img"></div>
+    <script>
+        getCatImages();
+        function getCatImages() {
+            fetch('https://api.thecatapi.com/v1/images/search?limit=10')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('cat-img');
+                    container.innerHTML = '';
+                    data.forEach(cat => {
+                        const img = document.createElement('img');
+                        img.src = cat.url;
+                        img.alt = '고양이 사진';
+                        img.width = 300;
+                        img.style.margin = '10px';
+                        container.appendChild(img);
+                    });
+                });
+        }
+    </script>
+</body>
+</html>

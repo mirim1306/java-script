@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>switch문 사용</title>
+</head>
+<body>
+    <script>
+        let ans=prompt("어떤 음료를 주문하시겠습니까?(1.커피, 2.에이드, 3.스무디)");
+        let massage;
+        let price;
+        switch(parseInt(ans)){
+            case 1 : massage="커피 나왔습니다."; price=100; break;
+            case 2 : massage="에이드 나왔습니다."; price=200; break;
+            case 3 : massage="스무디 나왔습니다."; price=300; break;
+            default : massage="제대로 골라주세요."; price=0; break;
+        }
+        console.log(`${massage} 가격은 ${price}원입니다.`);
+    </script>
+</body>
+</html>

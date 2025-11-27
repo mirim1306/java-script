@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학교 급식</title>
+    <style>
+        .meal{
+            background-color: lightpink;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        body{
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 10px;">
+        <button onclick="getTodayMeal(currentDate)" class="btn btn-primary">학교 급식 가지고 오기</button><br>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <button onclick="changDate(-1)" class="btn btn-primary">어제</button>
+        <input type="date" id="datePicker"/>
+        <button onclick="changDate(+1)" class="btn btn-primary">내일</button>
+    </div>
+    <div id="mealInfo" class="row row-cols-1 row-cols-md-3 g-4"></div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"></h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdb.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity=""></script>
+    <script>
+        function getMealInfo1() {
+            fetch('https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=B10&SD_SCHUL_CODE=7011569&MLSV_YMD=250626&Type=json')
+                .then(response => response.json())
+                .then(data =>{
+                    console.log(data);
+                })
+        }
+        let currentDate = new Date();
+        getTodayMeal();
+        function getYMD(date){
+            const yyyy = currentDate.getFullYear();
+            const mm = String(currentDate.getMonth()+1).padStart(2, '0');
+            const dd = String(currentDate.getDate()).padStart(2, '0');
+            return(`${yyyy}${mm}${dd}`);
+        }
+        function changDate(vDate){
+            currentDate.setDate(currentDate.getDate()+vDate);
+            getMealInfo2(currentDate);
+        }
+        function getTodayMeal(){
+            currentDate = new Date();
+            getMealInfo2(currentDate);
+        }
+        async function getMealInfo2(date) {
+            const ATPT_OFCDC_SC_CODE = "B10";
+            const SD_SCHUL_CODE = "7011569";
+            const MLSV_YMD = getYMD(date);
+            const response = await fetch(`https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=${ATPT_OFCDC_SC_CODE}&SD_SCHUL_CODE=${SD_SCHUL_CODE}&MLSV_YMD=${MLSV_YMD}&Type=json`)
+            const data = await response.json();
+
+            const mealInfoDiv=document.getElementById("mealInfo");
+            mealInfoDiv.innerHTML="";
+            
+            if(!data.mealServiceDietInfo){
+                mealInfoDiv.innerHTML="주말입니다."
+            }
+            const mealInfoArray=data.mealServiceDietInfo[1].row;
+            
+            mealInfoArray.forEach(element => {
+                // console.log("반복문: ",element.DDISH_NM);
+                const mealDiv=document.createElement("div");
+                mealDiv.classList.add("col")
+                // mealDiv.innerHTML+=element.DDISH_NM;
+                mealDiv.innerHTML=`<div class="card h-100">
+                                        <div class="card-body">
+                                            <h5 class="card-title">${element.MMEAL_SC_NM}</h5>
+                                            <p class="card-text">${element.DDISH_NM}</p>
+                                        </div>
+                                    </div>`
+                mealInfoDiv.appendChild(mealDiv);
+            });
+        }
+        const datePicker = document.getElementById("datePicker")
+        datePicker.addEventListener('change', (e) =>{
+            console.log(e.target.value);
+            if(getYMD(e.target.value)!==getYMD(currentDate)){
+                currentDate = new Date(e.target.value);
+                getMealInfo2(currentDate);
+            }
+        })
+    </script>
+</body>
+</html>

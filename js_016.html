@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방문 횟수 카운터</title>
+</head>
+<body>
+    <h1>방문 횟수 카운터</h1>
+    <h2>방문 횟수</h2>
+    <p id="visitCount"></p>
+    <script>
+        let Count=localStorage.getItem('Count');
+        if(Count==null){
+            Count=1;
+        } else{
+            Count=parseInt(Count)+1;
+        }
+        localStorage.setItem('Count', Count);
+        document.getElementById('visitCount').textContent=Count;
+    </script>
+</body>
+</html>

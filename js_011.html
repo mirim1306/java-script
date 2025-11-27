@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>최댓값 구하기</title>
+</head>
+<body>
+    <input type="number" id="numInput">
+    <button onclick="addNumber()">추가</button>
+    <button onclick="findMax()">최댓값</button>
+    <p id="maxResult"></p>
+    <script>
+        let numbers=[];
+        const input=document.getElementById("numInput");
+        input.addEventListener("keydown", function(event){
+            if(event.key==="Enter"){
+                addNumber();
+            }
+        });
+        function addNumber(){
+            let input=document.getElementById("numInput");
+            let value=Number(input.value);
+            if(!isNaN(value) && input.value!==""){
+                numbers.push(value);
+                input.value="";
+            }
+        }
+        function findMax() {
+            if (numbers.length===0) {
+                return;
+            }
+            let max=Math.max(...numbers);
+            document.getElementById("maxResult").textContent="최댓값: "+max;
+        }
+    </script>
+</body>
+</html>

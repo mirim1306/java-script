@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM_조작</title>
+</head>
+<body>
+    <!-- <button onclick="showAlert()">버튼</button> -->
+    <ul>
+        <li onclick="showAlert(this)">버튼이다</li>
+        <li onclick="showAlert(this)">그냥 버튼이다</li>
+        <li onclick="showAlert(this)">말 그대로 버튼이다</li>
+    </ul>
+    <script>
+        // function showAlert(button){
+        //     alert(`${button}버튼이다`);
+        // }
+        function showAlert(element){
+            let mag=element.textContent;
+            alert(`${mag}`);
+        }
+    </script>
+    <ul id="result">
+        <li onclick="changeBg('BlueViolet')">BlueViolet</li>
+        <li onclick="changeBg('Yellow')">Yellow</li>
+        <li onclick="changeBg('Red')">Red</li>
+        <li onclick="changeBg('#000080')">NavyBlue</li>
+        <li onclick="changeBg('Magenta')">Magenta</li>
+        <li onclick="changeBg('LightSkyBlue')">LightSkyBlue</li>
+        <li onclick="changeBg('#A7FC00')">SpringBud</li>
+        <li onclick="changeBg('#A9A9A9')">DarkGray</li>
+        <li onclick="changeBg('#D8C3A5')">KotoriBeige</li>
+        <li onclick="changeBg('White')">White</li>
+    </ul>
+    <script>
+        function changeBg(color){
+            const content=document.querySelector("#result");
+            content.style.backgroundColor=color;
+        }
+    </script>
+    <p id="counter">0</p>
+    <button onclick="up()">+</button>
+    <button onclick="down()">-</button>
+    <script>
+        let cnt=0;
+        function up(){
+            cnt++;
+            document.getElementById("counter").innerText=cnt;
+        }
+        function down(){
+            cnt--;
+            document.getElementById("counter").innerText=cnt;
+        }
+    </script>
+    <br><br><br>
+    <button onclick="hideElement()">숨기기</button>
+    <button onclick="lookElement()">보이기</button>
+    <button onclick="twoElement()">둘 다</button>
+    <br><br><br>
+    <!-- <div id="box" style="width: 100px; height: 100px; background-color: aqua;"></div> -->
+    <img id="box" width="200" height="200" src="이세돌.webp">
+    <script>
+        function hideElement(){
+            document.getElementById("box").style.display="none";
+        }
+        function lookElement(){
+            document.getElementById("box").style.display="block";
+        }
+        function twoElement(){
+            if(document.getElementById("box").style.display=="none"){
+                lookElement();
+            } else{
+                hideElement();
+            }
+        }
+    </script>
+    <br><br><br>
+    <p id="hoverText" onmouseover="changeText(true)" onmouseleave="changeText(false)">여기에 마우스를 올려보세요.</p>
+    <script>
+        function changeText(flag){
+            if(flag){
+                document.getElementById("hoverText").innerText="마우스를 올렸습니다.";
+            } else{
+                document.getElementById("hoverText").innerText="마우스를 내렸습니다.";
+            }
+        }
+    </script>
+    <img id="hoverImg" width="300" src="스텔라이브.webp" onmouseover="changeImage(true)" onmouseleave="changeImage(false)">
+    <script>
+        function changeImage(flag){
+            if(flag){
+                document.getElementById("hoverImg").src="스텔라이브1.webp";
+            } else{
+                document.getElementById("hoverImg").src="스텔라이브.webp";
+            }
+        }
+    </script>
+    <br><br><br>
+    <button onclick="changeRandomColor()">배경색 변경</button>
+    <script>
+        function changeRandomColor(){
+            let colors=["#000080", "#BA55D3", "#D2B48C", "Black", "Rad", "LightSkyBlue", "#9370DB", "Blue", "#FF00FF", "#008080"];
+            let randomColor=colors[Math.floor(Math.random()*colors.length)];
+            document.body.style.backgroundColor=randomColor;
+        }
+    </script>
+    <input type="text" oninput="alert('입력값이 바뀌었습니다.')">
+    <p id="coor">마우스를 움직여보세요</p>
+    <script>
+        document.addEventListener("mousemove", function(event){
+            document.getElementById("coor").innerText=`X.${event.clientX}, Y.${event.clientY}`;
+        });
+    </script>
+    <ul id="myList">
+        <li ondblclick="removeItem(this)">우왁굳</li>
+        <li ondblclick="removeItem(this)">이세돌</li>
+        <li ondblclick="removeItem(this)">아이네</li>
+        <li ondblclick="removeItem(this)">징버거</li>
+        <li ondblclick="removeItem(this)">릴파</li>
+        <li ondblclick="removeItem(this)">주르르</li>
+        <li ondblclick="removeItem(this)">고세구</li>
+        <li ondblclick="removeItem(this)">비챤</li>
+        <li ondblclick="removeItem(this)">강지</li>
+        <li ondblclick="removeItem(this)">스텔라이브</li>
+        <li ondblclick="removeItem(this)">아이리 칸나</li>
+        <li ondblclick="removeItem(this)">아야츠노 유니</li>
+        <li ondblclick="removeItem(this)">시라유키 히나</li>
+        <li ondblclick="removeItem(this)">네네코 마시로</li>
+        <li ondblclick="removeItem(this)">아카네 리제</li>
+        <li ondblclick="removeItem(this)">아라하시 타비</li>
+        <li ondblclick="removeItem(this)">텐코 시부키</li>
+        <li ondblclick="removeItem(this)">아오쿠모 린</li>
+        <li ondblclick="removeItem(this)">하나코 나나</li>
+        <li ondblclick="removeItem(this)">유즈하 리코</li>
+    </ul>
+    <script>
+        function removeItem(element){
+            element.remove();
+        }
+    </script>
+</body>
+</html>

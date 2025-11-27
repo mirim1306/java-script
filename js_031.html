@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화면 크기에 따라 배경색 바꾸기</title>
+</head>
+<body>
+    <div id="widthInfo"></div>
+    <script>
+        function checkWWindowSize(){
+            document.getElementById("widthInfo").innerText=window.innerWidth;
+            if(window.innerWidth<600){
+                document.body.style.backgroundColor="#FFD6D6";
+            } else if(window.innerWidth<800){
+                document.body.style.backgroundColor="#FFF6D1";
+            } else if(window.innerWidth>=800){
+                document.body.style.backgroundColor="#D1F6FF";
+            }
+        }
+        window.addEventListener("resize",checkWWindowSize);
+    </script>
+</body>
+</html>

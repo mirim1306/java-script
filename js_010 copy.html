@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background-color: #f4f6f8;
+          margin: 0;
+          padding: 30px;
+          display: flex;
+          justify-content: center;
+        }
+        .container {
+          background-color: white;
+          padding: 30px 40px;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          width: 400px;
+        }
+        h2 {
+          text-align: center;
+          color: #333;
+        }
+        input[type="text"] {
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          font-size: 14px;
+        }
+        .input-group {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        .input-group input {
+          flex: 1;
+        }
+        button {
+          padding: 10px 16px;
+          border: none;
+          border-radius: 8px;
+          background-color: #007BFF;
+          color: white;
+          font-size: 14px;
+          cursor: pointer;
+          transition: background-color 0.2s;
+        }
+        button:hover {
+          background-color: #0056b3;
+        }
+        #searchInput {
+          width: 100%;
+          margin-bottom: 10px;
+          padding: 10px;
+          border-radius: 8px;
+          border: 1px solid #ccc;
+          font-size: 14px;
+        }
+        ul {
+          list-style-type: none;
+          padding: 0;
+          margin-top: 10px;
+        }
+        li {
+          background-color: #f9f9f9;
+          padding: 12px 16px;
+          margin-bottom: 10px;
+          border-radius: 8px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          transition: background-color 0.3s;
+        }
+        li:hover {
+          background-color: #eef3f7;
+        }
+        li.done span {
+          color: gray;
+          text-decoration: line-through;
+        }
+        span {
+          cursor: pointer;
+          flex: 1;
+        }
+        button.delete-btn {
+          background-color: transparent;
+          color: #ff5c5c;
+          border: none;
+          font-size: 14px;
+          cursor: pointer;
+        }
+        button.delete-btn:hover {
+          color: #e60000;
+        }
+      </style>
+</head>
+<body>
+    <div class="container">
+        <input type="text" id="userInput">
+        <button onclick="addToList()">추가</button>
+        <ul id="itemList"></ul>
+    </div>
+    <script>
+      let todoList=JSON.parse(localStorage.getItem("todoList"));
+      let todoArray=todoList? todoList:[];
+      //alert(todoList[0].text);
+      loadAll();
+      function loadAll(){
+        todoList.forEach((tt)=>{
+          let input=tt.text;
+          // alert(input);
+          if(!input){
+              alert("수정되지 않았습니다.");
+              return;
+          }
+          if(input.trim()!==""){
+              let li=document.createElement("li");
+              let span=document.createElement("span");
+              span.innerText=input;
+              // li.setAttribute("ondblclick", "removeItem(this)");
+              li.addEventListener("click", function(){
+                  if(li.classList.contains("done")){
+                      li.classList.remove("done");
+                  } else{
+                      li.classList.add("done");
+                  }
+                  // li.classList.toggle("done");
+              });
+              span.addEventListener("dblclick", function(){
+                  const data=prompt("수정 내용을 입력하세요");
+                  if(!validTodo(input)){return;}
+                  span.innerText=data;
+              });
+              const deleteBtn=document.createElement("button");
+              deleteBtn.innerText="삭제";
+              deleteBtn.addEventListener("click",function(){
+                todoArray.splice(li.dataset.idx, 1);
+                localStorage.setItem("todoList",JSON.stringify(todoArray));
+                loadAll();
+                //li.remove();
+              });
+              li.appendChild(span);
+              li.appendChild(deleteBtn);
+              document.getElementById("itemList").appendChild(li);
+              document.getElementById("userInput").value="";
+            }
+          }
+        );
+      }
+      const input=document.getElementById("userInput");
+        input.addEventListener("keydown", function(event){
+            console.log(event.key);
+            if(event.key==="Enter"){
+                addToList();
+            }
+        });
+      function addToList(){
+        let input=document.getElementById("userInput").value;
+        if(!validTodo(input)){return;}
+        document.getElementById("userInput").value="";
+        const todoObj = {text: input,done:false};
+        todoArray.push(todoObj);
+        localStorage.setItem("todoList",JSON.stringify(todoArray));
+        loadAll();
+      }
+      function validTodo(obj){
+        if(obj.trim()!==""){
+          alert("값을 입력하세요");
+          return false;
+        }
+        return true;
+      }
+    </script>
+</body>
+</html>

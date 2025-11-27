@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문자열 뒤집기</title>
+</head>
+<body>
+    <input type="text" id="wordInput" placeholder="문자열 입력">
+    <button onclick="reverseText()">뒤집기</button>
+    <p id="reversed"></p>
+    <script>
+        const input=document.getElementById("wordInput");
+        input.addEventListener("keydown", function(event){
+            if(event.key==="Enter"){
+                reverseText();
+            }
+        });
+        function reverseText(){
+            let text=input.value;
+            let reverseText=text.split("").reverse().join("");
+            document.getElementById("reversed").textContent=reverseText;
+        }
+    </script>
+</body>
+</html>
